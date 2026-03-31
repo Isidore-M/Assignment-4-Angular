@@ -1,31 +1,24 @@
-<div class="event-grid">
-  @for (event of events(); track event.title) {
-    <mat-card class="event-card">
-      <mat-card-header>
-        <mat-card-title>{{ event.title }}</mat-card-title>
-        <mat-card-subtitle>
-          <mat-chip-set>
-            <mat-chip>{{ event.category }}</mat-chip>
-          </mat-chip-set>
-        </mat-card-subtitle>
-      </mat-card-header>
+<section class="events-container">
+  <h2 class="section-title">You are invited to</h2>
 
-      <mat-card-content>
-        <div class="date-row">
-          <mat-icon>calendar_today</mat-icon>
-          <span>{{ event.startDate | date:'mediumDate' }} - {{ event.endDate | date:'mediumDate' }}</span>
+  <div class="event-grid">
+    @for (event of events(); track event.title) {
+      <mat-card class="modern-event-card">
+        <div class="image-container">
+          <img [src]="event.imageUrl" [alt]="event.title" class="event-banner">
         </div>
-      </mat-card-content>
 
-      <mat-card-actions align="end">
-        <button mat-button color="warn">DELETE</button>
-        <button mat-flat-button color="primary">VIEW DETAILS</button>
-      </mat-card-actions>
-    </mat-card>
-  } @empty {
-    <div class="empty-state">
-      <mat-icon>event_busy</mat-icon>
-      <p>No events found. Time to create one!</p>
-    </div>
-  }
-</div>
+        <mat-card-content class="card-footer">
+          <div class="info-group">
+            <h3 class="event-name">{{ event.title }}</h3>
+            <p class="event-meta">dates &bull; dates</p>
+          </div>
+
+          <button mat-flat-button class="rsvp-action-btn">
+            RSVP HERE
+          </button>
+        </mat-card-content>
+      </mat-card>
+    }
+  </div>
+</section>

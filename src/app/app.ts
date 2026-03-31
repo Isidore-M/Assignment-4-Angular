@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatButtonModule } from '@angular/material/button';
 import { RsvpFormComponent } from './Components/rsvp-form/rsvp-form.component/rsvp-form.component';
 import { EventFormComponent } from './Components/event-form/event-form.component/event-form.component';
 import { EventListComponent } from './Components/event-list.component/event-list.component';
@@ -9,90 +10,129 @@ import { EventListComponent } from './Components/event-list.component/event-list
   standalone: true,
   imports: [
     MatToolbarModule,
+    MatButtonModule,
     RsvpFormComponent,
     EventFormComponent,
-    EventListComponent // Add to imports
+    EventListComponent
   ],
   template: `
-    <mat-toolbar color="primary" class="mat-elevation-z6">
-      <span>Event Manager Pro</span>
-    </mat-toolbar>
+    <header class="header-nav">
+      <div class="nav-content">
+        <div class="logo">even <span class="bold">now</span></div>
+        <div class="spacer"></div>
+        <div class="nav-actions">
+          <button mat-stroked-button class="nav-btn-outline">RSVP TO EVENT</button>
+          <button mat-flat-button class="nav-btn-solid">Create an event</button>
+        </div>
+      </div>
+    </header>
 
     <main class="main-content">
-      <div class="input-container">
-        <div class="form-section">
+      <section class="admin-section">
+        <div class="form-wrapper">
           <app-rsvp-form></app-rsvp-form>
         </div>
-
-        <div class="form-section">
+        <div class="form-wrapper">
           <app-event-form></app-event-form>
         </div>
-      </div>
+      </section>
 
-      <div class="divider"></div>
-
-      <div class="list-container">
-        <h2 class="section-title">Upcoming Events</h2>
+      <section class="display-section">
         <app-event-list></app-event-list>
-      </div>
+      </section>
     </main>
   `,
   styles: [`
-    .main-content {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 40px 20px;
-      background-color: #fafafa;
-      min-height: 100vh;
+    :host {
+      --brand-purple: #7B57D1;
+      --deep-purple: #552B9A;
+      --bg-lavender: #EBE9F5;
+      display: block;
     }
 
-    .input-container {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      width: 100%;
-      max-width: 600px;
-      margin-bottom: 40px;
-    }
-
-    .form-section {
-      width: 100%;
-      padding: 24px;
+    /* Header Styling */
+    .header-nav {
+      height: 80px;
       background: white;
-      border-radius: 8px;
-      box-shadow: 0 3px 1px -2px rgba(0,0,0,.2),
-                  0 2px 2px 0 rgba(0,0,0,.14),
-                  0 1px 5px 0 rgba(0,0,0,.12);
-    }
-
-    .list-container {
-      width: 100%;
-      max-width: 1200px; /* Wider for the grid list */
-    }
-
-    .section-title {
-      text-align: center;
-      color: #3f51b5;
-      font-family: Roboto, sans-serif;
-      margin-bottom: 24px;
-    }
-
-    .divider {
-      width: 100%;
-      max-width: 800px;
-      height: 1px;
-      background-color: #e0e0e0;
-      margin: 20px 0 40px 0;
-    }
-
-    mat-toolbar {
+      display: flex;
+      align-items: center;
+      padding: 0 5%;
+      border-bottom: 1px solid #eee;
       position: sticky;
       top: 0;
       z-index: 1000;
     }
+
+    .nav-content {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: -1px;
+      color: #000;
+    }
+
+    .bold { font-weight: 800; }
+    .spacer { flex: 1; }
+
+    /* Button Styling to match screenshot */
+    .nav-btn-outline {
+      border: 2px solid #000 !important;
+      border-radius: 0 !important;
+      font-weight: 600;
+      height: 48px;
+      margin-right: 15px;
+    }
+
+    .nav-btn-solid {
+      background-color: var(--brand-purple) !important;
+      color: white !important;
+      border-radius: 4px !important;
+      font-weight: 500;
+      height: 48px;
+      padding: 0 25px;
+    }
+
+    /* Layout Containers */
+    .main-content {
+      background-color: white;
+      min-height: 100vh;
+    }
+
+    .admin-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+      padding: 60px 20px;
+      background: #fff;
+    }
+
+    .form-wrapper {
+      width: 100%;
+      max-width: 550px;
+      /* Subtle shadow instead of heavy material elevation */
+      border: 1px solid #f0f0f0;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .display-section {
+      width: 100%;
+      /* This section gets the lavender background from the design */
+      background-color: var(--bg-lavender);
+    }
+
+    @media (max-width: 768px) {
+      .header-nav { padding: 0 20px; }
+      .nav-btn-outline { display: none; } /* Simplify for mobile */
+    }
   `]
 })
-export class AppComponent {
-  // Logic-free root component
-}
+export class AppComponent {}
