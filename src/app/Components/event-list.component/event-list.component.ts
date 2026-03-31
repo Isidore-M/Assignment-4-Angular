@@ -1,10 +1,12 @@
 import { Component, inject } from '@angular/core';
-import { CommonModule, DatePipe } from '@angular/common'; // Added DatePipe for clean dates
+import { CommonModule, DatePipe } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatChipsModule } from '@angular/material/chips';
-import { MatButtonModule } from '@angular/material/button'; // Added for card actions
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog'; // Required for Popups
 import { EventService } from '../../Services/event.service';
+import { RsvpDialogComponent } from '../rsvp-dialog.component/rsvp-dialog.component';
 
 @Component({
   selector: 'app-event-list',
@@ -14,22 +16,45 @@ import { EventService } from '../../Services/event.service';
     MatCardModule,
     MatIconModule,
     MatChipsModule,
-    MatButtonModule, // Required for [mat-button] or [mat-stroked-button]
-    DatePipe         // Allows us to use | date in the template
+    MatButtonModule,
+    MatDialogModule, // Add this to imports
+    DatePipe
   ],
   templateUrl: './event-list.component.html',
-  styleUrl: './event-list.component.css' // Changed to styleUrl (singular) for consistency
+  styleUrl: './event-list.component.css'
 })
 export class EventListComponent {
   private eventService = inject(EventService);
+  private dialog = inject(MatDialog); // Inject the Dialog service
 
-  // This signal is reactive; when the service updates the list,
-  // this component will re-render automatically.
+  // Reactive signal from the service
   events = this.eventService.events;
 
-  // Optional: Method to handle event deletion if you want to extend functionality later
+  /**
+   * Opens the RSVP Popup
+   * @param event The full event object from the clicked card
+   */
+  openRsvp(event: any) {
+    const dialogRef = this.dialog.open(RsvpDialogComponent, {
+      width: '450px',
+      // This "data" object is how we pass info into the popup
+      data: {
+        eventTitle: event.title,
+        eventDate: event.startDate
+      },
+      panelClass: 'custom-dialog-container' // For custom purple styling
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        // Result contains the Name, Email, and Attending status from the popup form
+        console.log('User RSVP-ed:', result);
+        // You can call a service here to save the RSVP if needed
+      }
+    });
+  }
+
   deleteEvent(title: string) {
-    // You could add a delete method to your EventService
     console.log('Delete requested for:', title);
   }
 }

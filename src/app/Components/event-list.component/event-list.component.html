@@ -1,23 +1,23 @@
-<section class="events-container">
-  <h2 class="section-title">You are invited to</h2>
+<section class="container">
+  <h2 class="section-header">You are invited to</h2>
 
   <div class="event-grid">
     @for (event of events(); track event.title) {
       <mat-card class="modern-event-card">
-        <div class="image-container">
-          <img [src]="event.imageUrl" [alt]="event.title" class="event-banner">
+        <div class="image-wrapper">
+          <img [src]="event.imageUrl" [alt]="event.title">
         </div>
 
-        <mat-card-content class="card-footer">
-          <div class="info-group">
+        <div class="content-row">
+          <div class="text-group">
             <h3 class="event-name">{{ event.title }}</h3>
-            <p class="event-meta">dates &bull; dates</p>
+            <span class="event-dates">dates &bull; dates</span>
           </div>
 
-          <button mat-flat-button class="rsvp-action-btn">
+          <button mat-flat-button class="rsvp-btn" (click)="openRsvp(event)">
             RSVP HERE
           </button>
-        </mat-card-content>
+        </div>
       </mat-card>
     }
   </div>

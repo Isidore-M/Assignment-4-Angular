@@ -1,119 +1,103 @@
-/* 1. Main Background Section */
 .container {
-  background-color: #EBE9F5; /* Brand lavender background */
-  padding: 60px 8%;           /* Generous padding to match design spacing */
+  background-color: #EBE9F5;
+  padding: 40px 5%;
   width: 100%;
   box-sizing: border-box;
 }
 
+/* Fixes the "You are invited to" text */
 .section-header {
-  font-family: 'Inter', 'Roboto', sans-serif;
+  font-family: 'Inter', sans-serif;
   color: #552B9A;
-  font-size: 28px;
+  font-size: 24px;
   font-weight: 600;
-  margin-bottom: 32px;
-  max-width: 1200px;
+  margin-bottom: 24px;
+  max-width: 1400px;
   margin-left: auto;
   margin-right: auto;
 }
 
-/* 2. The Grid (Forced 3 Columns) */
 .event-grid {
   display: grid;
-  /* Forces exactly 3 columns on large screens */
   grid-template-columns: repeat(3, 1fr);
-  gap: 32px; /* Increased gap for a cleaner, high-end look */
-  max-width: 1200px;
+  gap: 20px;
+  max-width: 1400px;
   margin: 0 auto;
 }
 
-/* 3. The Modern Card Style */
 .modern-event-card {
-  box-shadow: none !important; /* Flat design */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.03) !important;
   border: none !important;
   background-color: #ffffff;
-  border-radius: 4px !important; /* Sharp but slightly softened corners */
+  border-radius: 4px !important;
   overflow: hidden;
+  /* Keep the card from growing vertically */
   display: flex;
   flex-direction: column;
 }
 
-/* 4. Image Aspect Ratio Control */
+/* THE IMAGE FIX: Forcing a short, wide rectangle */
 .image-wrapper {
   width: 100%;
-  aspect-ratio: 16 / 10; /* Ensures all 3 images are the exact same height */
+  aspect-ratio: 16 / 9; /* This makes it landscape */
   overflow: hidden;
 }
 
 .image-wrapper img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: cover; /* Prevents stretching people's faces */
   display: block;
 }
 
-/* 5. Footer Row Styling */
+/* THE FOOTER FIX: Forces everything into one horizontal row */
 .content-row {
   display: flex;
+  flex-direction: row; /* Horizontal */
   justify-content: space-between;
   align-items: center;
-  padding: 20px !important; /* Balanced padding */
+  padding: 12px 16px !important;
+  background: white;
 }
 
 .text-group {
   display: flex;
   flex-direction: column;
+  flex: 1; /* Takes up available space */
+  min-width: 0; /* Prevents text overflow issues */
 }
 
 .event-name {
   margin: 0;
-  font-size: 18px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
   color: #1a1a1a;
-  letter-spacing: -0.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* If title is too long, it shows ... */
 }
 
 .event-dates {
-  margin: 4px 0 0;
-  font-size: 13px;
-  color: #757575;
-  font-weight: 400;
+  font-size: 11px;
+  color: #888;
+  margin-top: 2px;
 }
 
-/* 6. Action Button */
 .rsvp-btn {
   background-color: #7B57D1 !important;
   color: white !important;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 10px;
+  font-weight: 700;
+  height: 32px;
+  padding: 0 12px !important;
   border-radius: 4px;
-  padding: 0 16px;
-  height: 38px;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
+  margin-left: 10px;
+  flex-shrink: 0; /* Prevents button from getting squished */
 }
 
-/* 7. Responsive Breakpoints */
-@media (max-width: 1100px) {
-  .event-grid {
-    grid-template-columns: repeat(2, 1fr); /* Drop to 2 columns for tablets */
-  }
+@media (max-width: 1024px) {
+  .event-grid { grid-template-columns: repeat(2, 1fr); }
 }
-
 @media (max-width: 768px) {
-  .event-grid {
-    grid-template-columns: 1fr; /* 1 column for mobile */
-  }
-  .container {
-    padding: 40px 20px;
-  }
-}
-
-/* 8. Empty State */
-.empty-state {
-  text-align: center;
-  grid-column: 1 / -1;
-  padding: 80px 20px;
-  color: #552B9A;
-  opacity: 0.5;
+  .event-grid { grid-template-columns: 1fr; }
 }

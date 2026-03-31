@@ -1,0 +1,29 @@
+<p>rsvp-dialog.component works!</p>
+<div class="dialog-container">
+  <h2 class="event-header">RSVP for: {{ data.eventTitle }}</h2>
+
+  <form #rsvpForm="ngForm" (ngSubmit)="onConfirm(rsvpForm)">
+    <mat-form-field appearance="outline">
+      <mat-label>Full Name</mat-label>
+      <input matInput name="name" ngModel required #nameRef="ngModel">
+      @if (nameRef.invalid && nameRef.touched) { <mat-error>Name is required</mat-error> }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Email Address</mat-label>
+      <input matInput name="email" ngModel required email #emailRef="ngModel">
+      @if (emailRef.invalid && emailRef.touched) { <mat-error>Valid email required</mat-error> }
+    </mat-form-field>
+
+    <mat-checkbox name="attending" ngModel required color="primary">
+      I will attend this event
+    </mat-checkbox>
+
+    <div class="actions">
+      <button type="button" mat-button (click)="data.eventTitle">Cancel</button>
+      <button type="submit" mat-flat-button color="primary" [disabled]="rsvpForm.invalid">
+        Confirm Presence
+      </button>
+    </div>
+  </form>
+</div>
