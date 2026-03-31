@@ -17,25 +17,25 @@ export class EventService {
   // Initializing with 3 mock events to match your design reference
   private eventsSignal = signal<CalendarEvent[]>([
     {
-      title: 'Name of the Event',
+      title: 'Midnight Jazz & Cocktails',
       category: 'Social',
       startDate: new Date(),
       endDate: new Date(),
-      imageUrl: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&q=80&w=1000'
+      imageUrl: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&q=80&w=1200',
     },
     {
-      title: 'Name of the Event',
+      title: 'Product Design Worksho',
       category: 'Workshop',
       startDate: new Date(),
       endDate: new Date(),
-      imageUrl: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&q=80&w=1000'
+      imageUrl: 'https://images.unsplash.com/photo-1558403194-611308249627?auto=format&fit=crop&q=80&w=1200',
     },
     {
-      title: 'Name of the Event',
+      title: 'Summer Rooftop Gala',
       category: 'Concert',
       startDate: new Date(),
       endDate: new Date(),
-      imageUrl: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&q=80&w=1000'
+      imageUrl: 'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&q=80&w=1200',
     }
   ]);
 
