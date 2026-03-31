@@ -1,0 +1,29 @@
+@import "@angular/material/prebuilt-themes/indigo-pink.css";
+
+/* Optional: Make the body take up the whole screen and use a nice font */
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background-color: #f4f7f9;
+}
+
+.form-container {
+  display: flex;
+  flex-direction: column; /* Stack fields vertically */
+  padding: 20px;
+  gap: 10px; /* Space between fields */
+}
+
+.error-snackbar {
+  background: #f44336;
+  color: white;
+}
+
+mat-form-field {
+  width: 100%; /* Make inputs fill the card width */
+}
+
+button {
+  margin-top: 10px;
+  align-self: flex-start; /* Keeps the button from stretching too wide */
+}

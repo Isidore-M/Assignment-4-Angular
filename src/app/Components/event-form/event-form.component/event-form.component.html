@@ -1,0 +1,38 @@
+<form [formGroup]="eventForm" (ngSubmit)="onSubmit()" class="form-container">
+  <h2>Create Event (Reactive)</h2>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Event Title</mat-label>
+    <input matInput formControlName="title">
+
+    @if (eventForm.get('title')?.hasError('required') && eventForm.get('title')?.touched) {
+      <mat-error>Title is required</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Start Date</mat-label>
+    <input matInput [matDatepicker]="picker1" formControlName="startDate">
+    <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+    <mat-datepicker #picker1></mat-datepicker>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+  <mat-label>End Date</mat-label>
+  <input matInput [matDatepicker]="picker2" formControlName="endDate">
+  <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+  <mat-datepicker #picker2></mat-datepicker>
+
+ @if (eventForm.hasError('dateRangeInvalid') && eventForm.get('endDate')?.touched) {
+  <div style="color: #f44336; font-size: 12px; margin-bottom: 10px; padding-left: 15px;">
+    The event cannot end before it starts.
+  </div>
+}
+
+
+</mat-form-field>
+
+  <button mat-raised-button color="primary" [disabled]="eventForm.invalid" type="submit">
+    Save Event
+  </button>
+</form>

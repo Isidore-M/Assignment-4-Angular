@@ -1,0 +1,17 @@
+<form #rsvpForm="ngForm" (ngSubmit)="onRsvp(rsvpForm)" class="form-container">
+  <h2>Quick RSVP (Template-Driven)</h2>
+  <mat-form-field appearance="outline">
+    <mat-label>Your Email</mat-label>
+    <input matInput name="email" ngModel required email #emailRef="ngModel">
+
+    @if (emailRef.errors?.['email'] && emailRef.touched) {
+      <mat-error>Enter a valid email address</mat-error>
+    } @else if (emailRef.errors?.['required'] && emailRef.touched) {
+      <mat-error>Email is required</mat-error>
+    }
+  </mat-form-field>
+
+  <button mat-stroked-button color="accent" [disabled]="rsvpForm.invalid">
+    Submit RSVP
+  </button>
+</form>
